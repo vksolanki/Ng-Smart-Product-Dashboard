@@ -1,0 +1,29 @@
+<div class="dashboard-container">
+  <h1>Smart Product Dashboard</h1>
+  
+  <div *ngIf="stats$ | async as stats" class="dashboard-content">
+    <div class="stats-section">
+      <div class="stat-card">
+        <h3>Total Products</h3>
+        <p class="stat-value">{{ stats.products?.length || 0 }}</p>
+      </div>
+      
+      <div class="stat-card">
+        <h3>Statistics</h3>
+        <p class="stat-value">{{ stats.stats?.total || 0 }}</p>
+      </div>
+    </div>
+
+    <div class="products-section">
+      <h2>Recent Products</h2>
+      <div class="product-list">
+        <div *ngFor="let product of stats.products" class="product-item">
+          <span class="product-name">{{ product.name }}</span>
+          <span class="product-price">${{ product.price }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-loading-spinner *ngIf="!(stats$ | async)"></app-loading-spinner>
+</div>

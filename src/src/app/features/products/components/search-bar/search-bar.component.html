@@ -1,0 +1,18 @@
+<div class="search-container">
+  <input 
+    #searchInput 
+    type="text" 
+    placeholder="Search products..." 
+    class="search-input"
+  />
+  <div class="search-results" *ngIf="products$ | async as products">
+    <div *ngIf="products.length > 0; else noResults">
+      <div *ngFor="let product of products" class="result-item">
+        {{ product.name }} - ${{ product.price }}
+      </div>
+    </div>
+    <ng-template #noResults>
+      <p class="no-results">No products found</p>
+    </ng-template>
+  </div>
+</div>

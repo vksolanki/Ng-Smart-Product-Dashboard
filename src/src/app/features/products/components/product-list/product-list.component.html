@@ -1,0 +1,17 @@
+<div class="product-list-container">
+  <h2>Products</h2>
+  <div class="product-grid">
+    <div 
+      *ngFor="let product of products$ | async; trackBy: trackById" 
+      class="product-card"
+      (click)="onProductClick(product)"
+    >
+      <h3>{{ product.name }}</h3>
+      <p class="price">${{ product.price }}</p>
+      <p class="description">{{ product.description }}</p>
+    </div>
+  </div>
+  <div *ngIf="(products$ | async)?.length === 0" class="no-products">
+    No products available
+  </div>
+</div>
